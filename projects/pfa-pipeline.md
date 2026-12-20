@@ -1,26 +1,26 @@
-# PFA chez OCP — pipeline CI/CD Java réutilisable
+# Golden Pipeline · CI/CD Java et déploiement AWS
 
-## Objectif
+Projet de fin d’année chez OCP Group, puis extensions personnelles. La CI commune a été utilisée sur **deux applications Java**, Tasks API et le backend de Skill Exchange. Le déploiement sur EC2 concerne Tasks API.
 
-Concevoir un pipeline GitHub Actions commun à plusieurs applications Java/Maven, avec contrôles de sécurité et chemin de déploiement sur AWS. Le dépôt source du PFA est privé ; cette page décrit le travail et son état vérifié.
+## Ce que vérifie la chaîne
 
-## Ma contribution
+| Étape | Contrôle |
+| --- | --- |
+| Tests de déploiement | Les scripts Bash exécutent huit scénarios de transaction ou d’interruption avec des commandes Docker, AWS et HTTP simulées. |
+| Construction | Maven compile et teste le code. Trivy recherche des secrets et analyse les vulnérabilités de l’image Docker. |
+| Publication | Le job récupère l’image contrôlée, la publie sur GHCR et Amazon ECR et transmet son identifiant de contenu (digest). |
+| Déploiement | AWS Systems Manager lance la mise à jour sur EC2. Le script contrôle les conteneurs, le statut de santé UP et la réponse de l’API via Nginx. |
 
-- Structuration d’un workflow réutilisable avec paramètres pour l’application, les tests et l’image Docker.
-- Compilation et tests Maven, détection de secrets et analyse de l’image avec Trivy avant publication.
-- Construction d’une image Docker unique, puis transmission de cette image validée aux étapes suivantes.
-- Infrastructure déclarative Terraform et mécanismes d’authentification AWS par OIDC pour ECR et Systems Manager.
-- Contrôles de santé et procédure de restauration de l’image précédente après un échec de déploiement.
-- Application de référence Tasks API et intégration de la CI Java dans Skill Exchange.
+Les **quatre jobs** de l’exécution GitHub Actions `42402504315` ont réussi. Ce résultat historique porte sur un déploiement précis. Les journaux et le code d’infrastructure sont privés.
 
-## Parcours technique
+## Que se passe-t-il en cas de panne ?
 
-`code → tests et scans → image Docker validée → publication ECR → déploiement SSM → contrôle de santé → restauration si nécessaire`
+Si le téléchargement échoue avant la modification des fichiers, la configuration active reste en place. Après modification, un échec déclenche une tentative de restauration de la configuration précédente et un nouveau contrôle du service. Le retour arrière couvre l’application et sa configuration. Les migrations PostgreSQL nécessitent une stratégie distincte.
 
-**Outils :** GitHub Actions, Maven, Docker, Trivy, Terraform, AWS ECR, OIDC, Systems Manager, Linux et Bash.
+Le test de santé simule notamment une réponse HTTP 200 dont le contenu indique `DOWN`. Le script doit détecter cet échec et restaurer les fichiers précédents.
 
-## État et limites
+## Réutilisation
 
-Une exécution réussie de la CI de référence a été vérifiée. Les tests locaux et la configuration du pipeline ne prouvent pas, à eux seuls, qu’un déploiement cloud est actuellement disponible. Le code source et les détails d’infrastructure demeurent privés.
+Le workflow partagé reçoit le chemin de l’application et la version de Java. Chaque projet conserve ses tests métier et ses règles de déploiement. [Voir l’intégration dans Skill Exchange](skill-exchange-devops.md).
 
-[Voir le dépôt public de présentation du PFA](https://github.com/elassri538/pfa-ci-cd-cloud-devops) · [Retour au profil](../README.md)
+[Démo du projet (accès selon visibilité du dépôt)](https://github.com/elassri538/pfa-ci-cd-cloud-devops) · [Profil GitHub](../README.md)
