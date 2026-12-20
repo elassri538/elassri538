@@ -16,4 +16,8 @@ L’exécution GitHub Actions `42782913024` a validé trois jobs. Le backend uti
 
 Le déploiement automatique local est une opération distincte. Lors de l’exécution `42783562345`, l’étape de déploiement et de vérification de santé a échoué.
 
+## Extensions prévues
+
+- **Fiabilité du déploiement** — diagnostiquer et corriger le CD local de Skill Exchange, reproduire une panne avec de vrais conteneurs et vérifier la version restaurée et la persistance des données. Mesurer les durées de déploiement, de détection et de retour arrière sur plusieurs essais.
+
 [Retour au profil](../README.md)
