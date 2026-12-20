@@ -1,30 +1,20 @@
 # L’Houcine El Assri
 
-### Élève ingénieur INSEA · Cloud & DevOps
+**Cloud & DevOps junior · Élève ingénieur à l’INSEA · Stage PFE de 6 mois dès février 2027**
 
-En dernière année de Data & Software Engineering, je me spécialise en Cloud & DevOps : automatisation des tests et des déploiements, conteneurisation, infrastructure déclarative et observabilité. Je recherche un **stage PFE de six mois en Cloud/DevOps**, dans la région **Rabat–Casablanca et environs** ; je suis aussi ouvert à d’autres villes et au télétravail.
+En dernière année de Data and Software Engineering à Rabat, je travaille sur la fiabilité des déploiements et les contrôles de sécurité dans les pipelines CI/CD. Je recherche un stage au Maroc, en priorité à Rabat ou Casablanca.
 
-## Projet principal — [PFA chez OCP](https://github.com/elassri538/pfa-ci-cd-cloud-devops)
+## [Golden Pipeline · Projet de fin d’année chez OCP et extensions](projects/pfa-pipeline.md)
 
-**Conception d’un pipeline CI/CD sécurisé et réutilisable pour les applications Java/Maven.**
+- Une CI GitHub Actions commune à **deux applications Java** pour exécuter les tests Maven, rechercher des secrets et analyser les images Docker avec Trivy.
+- Une même image contrôlée puis publiée sur GHCR et Amazon ECR. Les quatre jobs d’une exécution de référence ont réussi jusqu’au déploiement de Tasks API sur EC2 via AWS Systems Manager.
+- Huit scénarios simulés pour vérifier la mise à jour et le retour arrière, notamment en cas d’échec du téléchargement, de contrôle de santé négatif ou d’interruption.
 
-- Workflow GitHub Actions paramétrable : compilation, tests, détection de secrets et scan des images avec Trivy.
-- Construction d’une image Docker validée, transmise aux étapes suivantes sans reconstruction.
-- Configuration Terraform et mécanismes de publication et de déploiement AWS avec OIDC, ECR et Systems Manager.
-- Préparation du déploiement avec contrôles de santé et procédure de restauration de l’image précédente.
-- Tasks API comme application de référence ; Skill Exchange comme second cas d’intégration de la CI Java.
+[Architecture et vérifications](projects/pfa-pipeline.md) · [Dépôt de démonstration (accès selon visibilité)](https://github.com/elassri538/pfa-ci-cd-cloud-devops)
 
-**Technologies DevOps :** GitHub Actions, Docker, Nginx, Trivy, Terraform, AWS.
+## [Skill Exchange · Contribution backend et DevOps](projects/skill-exchange-devops.md)
 
-[Voir le dépôt public de présentation du PFA](https://github.com/elassri538/pfa-ci-cd-cloud-devops) et [la fiche détaillée](projects/pfa-pipeline.md). Le code source et les détails d’infrastructure restent privés.
-
-## [Skill Exchange](projects/skill-exchange-devops.md) — contribution DevOps
-
-Plateforme académique d’échange de compétences entre étudiants, réalisée avec EL KIHEL Mehdi et CHARAF Said.
-
-Contribution DevOps : sécurisation des accès, tests automatisés, conteneurisation et intégration de la CI réutilisable du PFA.
-
-[Voir la fiche du projet et les résultats vérifiés](projects/skill-exchange-devops.md). Le dépôt source est privé ; le dernier déploiement local automatique reste en échec.
+Projet réalisé avec EL KIHEL Mehdi et CHARAF Said. La CI réutilise le workflow Java du Golden Pipeline pour le backend. Un test isolé sous Docker Compose provoque une panne du backend et vérifie le retour à la version précédente. Le déploiement automatique sur la machine locale fait l’objet d’une validation distincte.
 
 ## Projets publics à explorer
 
@@ -41,7 +31,9 @@ Contribution DevOps : sécurisation des accès, tests automatisés, conteneurisa
 | CI/CD | Git, GitHub Actions, tests, publication d’images et restauration |
 | Conteneurs | Docker, Docker Compose, Nginx |
 | Sécurité | Trivy, gestion des secrets, OIDC et contrôle des permissions |
-| Infrastructure | Linux, Bash, Terraform, AWS |
+| Cloud | AWS EC2, ECR, IAM, Systems Manager |
+| Infrastructure as Code | Terraform |
+| Systèmes et scripts | Linux, Bash |
 
 **En cours d’apprentissage :** Kubernetes et approfondissement de l’observabilité.
 
