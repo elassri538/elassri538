@@ -23,4 +23,9 @@ Le test de santé simule notamment une réponse HTTP 200 dont le contenu indique
 
 Le workflow partagé reçoit le chemin de l’application et la version de Java. Chaque projet conserve ses tests métier et ses règles de déploiement. [Voir l’intégration dans Skill Exchange](skill-exchange-devops.md).
 
+## Extensions prévues
+
+- **Fiabilité du déploiement** — diagnostiquer et corriger le CD local de Skill Exchange, reproduire une panne avec de vrais conteneurs et vérifier la version restaurée et la persistance des données. Mesurer les durées de déploiement, de détection et de retour arrière sur plusieurs essais.
+- **DevSecOps** — renforcer les contrôles Trivy, intégrer Gitleaks pour les secrets, Semgrep pour le code et Checkov pour Terraform. Produire un inventaire des composants logiciels (SBOM) et vérifier les conditions de blocage du pipeline.
+
 [Démo du projet (accès selon visibilité du dépôt)](https://github.com/elassri538/pfa-ci-cd-cloud-devops) · [Profil GitHub](../README.md)
