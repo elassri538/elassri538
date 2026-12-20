@@ -16,6 +16,8 @@ En dernière année de Data and Software Engineering à Rabat, je travaille sur 
 
 Projet réalisé avec EL KIHEL Mehdi et CHARAF Said. La CI réutilise le workflow Java du Golden Pipeline pour le backend. Un test isolé sous Docker Compose provoque une panne du backend et vérifie le retour à la version précédente. Le déploiement automatique sur la machine locale fait l’objet d’une validation distincte.
 
+**Travaux prévus** — fiabilisation du déploiement local de Skill Exchange, mesure du temps de restauration, renforcement des scans Trivy et intégration de Gitleaks, Semgrep, Checkov et d’un inventaire logiciel (SBOM).
+
 ## Projets publics à explorer
 
 | Projet | Ce qu’il montre | Pour commencer |
