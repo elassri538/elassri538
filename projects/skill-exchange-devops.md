@@ -10,10 +10,10 @@ Skill Exchange est une plateforme académique d’échange de compétences entre
 - Intégration de la CI Java réutilisable issue du PFA.
 - Vérification d’un scénario de restauration lors d’une démonstration de déploiement.
 
-## État vérifié
+## Résultats de validation
 
-La CI et le scénario de rollback de démonstration disposent d’une exécution réussie. Le dernier déploiement local automatique reste en échec ; il ne faut donc pas considérer la livraison continue locale comme opérationnelle de bout en bout.
+L’exécution GitHub Actions `42782913024` a validé trois jobs. Le backend utilise le workflow Java partagé du [Golden Pipeline](pfa-pipeline.md). Le frontend React dispose de sa propre construction et d’une analyse d’image. Le troisième job charge les images contrôlées, provoque une panne du backend dans un environnement Docker Compose isolé et vérifie le retour arrière.
 
-**Outils :** GitHub Actions, Docker, Maven, Linux et Bash.
+Le déploiement automatique local est une opération distincte. Lors de l’exécution `42783562345`, l’étape de déploiement et de vérification de santé a échoué.
 
 [Retour au profil](../README.md)
