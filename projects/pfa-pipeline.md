@@ -1,6 +1,8 @@
 # Golden Pipeline · CI/CD Java et déploiement AWS
 
-Projet de fin d’année chez OCP Group, puis extensions personnelles. La CI commune a été utilisée sur **deux applications Java**, Tasks API et le backend de Skill Exchange. Le déploiement sur EC2 concerne Tasks API.
+**Stage PFA chez OCP Group · juillet–août 2026.** Le périmètre du stage comprenait les contrôles Trivy, la publication de l’image, le déploiement sur EC2, le contrôle de santé et les huit scénarios simulés de retour arrière ou de mise à jour.
+
+La CI commune a été utilisée sur **deux applications Java**, Tasks API et le backend de Skill Exchange. Le déploiement sur EC2 concerne Tasks API.
 
 ## Ce que vérifie la chaîne
 
@@ -23,9 +25,23 @@ Le test de santé simule notamment une réponse HTTP 200 dont le contenu indique
 
 Le workflow partagé reçoit le chemin de l’application et la version de Java. Chaque projet conserve ses tests métier et ses règles de déploiement. [Voir l’intégration dans Skill Exchange](skill-exchange-devops.md).
 
-## Extensions prévues
+## Réseau du PFA
+
+Nginx reçoit les requêtes et transmet le trafic à Tasks API sur le réseau Docker `web`. L’API rejoint aussi le réseau interne `data` pour accéder à PostgreSQL. Nginx ne rejoint pas ce réseau et le port de PostgreSQL n’est pas publié sur l’hôte.
+
+## Extensions personnelles prévues
 
 - **Fiabilité du déploiement** — diagnostiquer et corriger le CD local de Skill Exchange, reproduire une panne avec de vrais conteneurs et vérifier la version restaurée et la persistance des données. Mesurer les durées de déploiement, de détection et de retour arrière sur plusieurs essais.
 - **DevSecOps** — renforcer les contrôles Trivy, intégrer Gitleaks pour les secrets, Semgrep pour le code et Checkov pour Terraform. Produire un inventaire des composants logiciels (SBOM) et vérifier les conditions de blocage du pipeline.
 
-[Démo du projet (accès selon visibilité du dépôt)](https://github.com/elassri538/pfa-ci-cd-cloud-devops) · [Profil GitHub](../README.md)
+### Comment valider les prochaines étapes
+
+| Domaine | Expérience prévue en laboratoire | Preuve attendue |
+| --- | --- | --- |
+| Fiabilité | Créer une donnée témoin, déployer une version défaillante puis contrôler le service après restauration. | Version initiale retrouvée, donnée lisible et durée médiane sur cinq essais, avec le nombre d’échecs. |
+| Réseau | Tester la résolution DNS et la connexion TCP depuis chaque réseau Compose. Vérifier le certificat TLS du proxy local. | Connexion à PostgreSQL depuis l’API, absence d’accès direct depuis le réseau web seul et certificat accepté pour le nom prévu. |
+| HashiCorp Vault | Délivrer des identifiants PostgreSQL temporaires à droits limités. Renouveler les accès de l’application puis révoquer les anciens. | Nouvelle connexion refusée avec les anciens identifiants et requête métier réussie avec les nouveaux. |
+| Observabilité | Suivre les erreurs HTTP et la latence avec Prometheus et Grafana lors d’une panne contrôlée. | Alerte déclenchée puis résolue, chronologie de l’incident et procédure de reprise. |
+| Kubernetes et GitOps | Reproduire le déploiement sur un cluster local et gérer la version déclarée avec Argo CD. | Retour à la version saine par annulation du changement Git et vérification de l’API. |
+
+[Profil GitHub](../README.md)
