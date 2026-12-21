@@ -2,21 +2,21 @@
 
 **Cloud & DevOps junior · Élève ingénieur à l’INSEA · Stage PFE de 6 mois dès février 2027**
 
-En dernière année de Data and Software Engineering à Rabat, je travaille sur la fiabilité des déploiements et les contrôles de sécurité dans les pipelines CI/CD. Je recherche un stage au Maroc, en priorité à Rabat ou Casablanca.
+En dernière année de Data and Software Engineering à Rabat, je travaille sur la fiabilité des déploiements et les contrôles de sécurité dans les pipelines CI/CD. Je recherche un stage au Maroc, en priorité à Rabat et ses environs ou à Casablanca et ses environs.
 
-## [Golden Pipeline · Projet de fin d’année chez OCP et extensions](projects/pfa-pipeline.md)
+## [Golden Pipeline · Projet de fin d’année chez OCP](projects/pfa-pipeline.md)
 
 - Une CI GitHub Actions commune à **deux applications Java** pour exécuter les tests Maven, rechercher des secrets et analyser les images Docker avec Trivy.
-- Une même image contrôlée puis publiée sur GHCR et Amazon ECR. Les quatre jobs d’une exécution de référence ont réussi jusqu’au déploiement de Tasks API sur EC2 via AWS Systems Manager.
+- Pendant le stage, une même image contrôlée puis publiée sur GHCR et Amazon ECR. Les quatre jobs d’une exécution de référence ont réussi jusqu’au déploiement de Tasks API sur EC2 via AWS Systems Manager.
 - Huit scénarios simulés pour vérifier la mise à jour et le retour arrière, notamment en cas d’échec du téléchargement, de contrôle de santé négatif ou d’interruption.
 
-[Architecture et vérifications](projects/pfa-pipeline.md) · [Dépôt de démonstration (accès selon visibilité)](https://github.com/elassri538/pfa-ci-cd-cloud-devops)
+[Architecture et vérifications](projects/pfa-pipeline.md)
 
 ## [Skill Exchange · Contribution backend et DevOps](projects/skill-exchange-devops.md)
 
 Projet réalisé avec EL KIHEL Mehdi et CHARAF Said. La CI réutilise le workflow Java du Golden Pipeline pour le backend. Un test isolé sous Docker Compose provoque une panne du backend et vérifie le retour à la version précédente. Le déploiement automatique sur la machine locale fait l’objet d’une validation distincte.
 
-**Travaux prévus** — fiabilisation du déploiement local de Skill Exchange, mesure du temps de restauration, renforcement des scans Trivy et intégration de Gitleaks, Semgrep, Checkov et d’un inventaire logiciel (SBOM).
+**Extensions personnelles prévues** — mesure du temps de restauration, tests d’isolation réseau, gestion des accès PostgreSQL avec HashiCorp Vault et suivi des incidents avec Prometheus et Grafana. [Plan de validation et contrôles DevSecOps](projects/pfa-pipeline.md#extensions-personnelles-prévues)
 
 ## Projets publics à explorer
 
